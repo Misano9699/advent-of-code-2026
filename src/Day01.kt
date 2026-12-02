@@ -24,8 +24,8 @@ fun main() {
     }
 
     // test if implementation meets criteria from the description, like:
-    val testInput = readInput("Day01_test")
-    val input = readInput("Day01")
+    val testInput = readInput("input/Day01_test")
+    val input = readInput("input/Day01")
 
     println("---- PART 1 ----")
     check(part1(testInput).also { println("Answer test input part1: $it") } == 186276L)
