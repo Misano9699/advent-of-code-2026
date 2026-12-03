@@ -15,6 +15,16 @@ fun main() {
         return abs(pos2 - pos1 + length)
     }
 
+    fun part1(input: List<String>): Int {
+        var currentPos = 'r'
+        var distance = 0
+        input[0].forEach { nextPos ->
+            distance += distance(currentPos, nextPos)
+            currentPos = nextPos
+        }
+        return distance
+    }
+
     fun greatestDistance(currentWaypoint: Char, instructions: Map<Char, Int>): Pair<Char, Int> {
         var maxDistance = 0
         var nextWaypoint = currentWaypoint
@@ -26,16 +36,6 @@ fun main() {
             }
         }
         return Pair(nextWaypoint, maxDistance)
-    }
-
-    fun part1(input: List<String>): Int {
-        var currentPos = 'r'
-        var distance = 0
-        input[0].forEach { nextPos ->
-            distance += distance(currentPos, nextPos)
-            currentPos = nextPos
-        }
-        return distance
     }
 
     fun part2(input: List<String>): Int {
@@ -52,11 +52,11 @@ fun main() {
     }
 
     // test if implementation meets criteria from the description, like:
-    val testInput1 = readInput("input/Day02_test1")
-    val testInput1_1 = readInput("input/Day02_test1_1")
-    val testInput1_2 = readInput("input/Day02_test1_2")
-    val testInput1_3 = readInput("input/Day02_test1_3")
-    val input = readInput("input/Day02")
+    val testInput1 = readInput("input/day2/Day02_test1")
+    val testInput1_1 = readInput("input/day2/Day02_test1_1")
+    val testInput1_2 = readInput("input/day2/Day02_test1_2")
+    val testInput1_3 = readInput("input/day2/Day02_test1_3")
+    val input = readInput("input/day2/Day02")
 
     println("---- PART 1 ----")
     check(part1(testInput1).also { println("Answer test input part1: $it") } == 16)
@@ -65,10 +65,10 @@ fun main() {
     check(part1(testInput1_3).also { println("Answer test input part1: $it") } == 35)
     println("Answer part1: " + part1(input))
 
-    val testInput2 = readInput("input/Day02_test2")
-    val testInput2_1 = readInput("input/Day02_test2_1")
-    val testInput2_2 = readInput("input/Day02_test2_2")
-    val testInput2_3 = readInput("input/Day02_test2_3")
+    val testInput2 = readInput("input/day2/Day02_test2")
+    val testInput2_1 = readInput("input/day2/Day02_test2_1")
+    val testInput2_2 = readInput("input/day2/Day02_test2_2")
+    val testInput2_3 = readInput("input/day2/Day02_test2_3")
 
     println("---- PART 2 ----")
     check(part2(testInput2).also { println("Answer test input part2: $it") } == 32)
